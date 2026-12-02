@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gửi Quyên một câu hỏi nhỏ 💙</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --bg-dark: #07111e;
+            --bg-navy: #0d223a;
+            --water-blue: #1d8cf8;
+            --water-cyan: #56ccf2;
+            --water-deep: #0b4f8a;
+            --white: #ffffff;
+            --soft-white: #e8f3ff;
+            --ink-dark: #091320;
+            --ink-muted: #475b73;
+            --border-soft: rgba(13, 34, 58, 0.12);
+            --shadow-card: 0 24px 60px rgba(3, 12, 24, 0.45);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            background: radial-gradient(circle at 18% 15%, rgba(86, 204, 242, 0.22), transparent 42%), radial-gradient(circle at 85% 80%, rgba(29, 140, 248, 0.26), transparent 48%), linear-gradient(160deg, var(--bg-dark) 0%, var(--bg-navy) 55%, #07192d 100%);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Hạt bong bóng nước nền */
+        
+        .bubbles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .bubble {
+            position: absolute;
+            bottom: -80px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), rgba(86, 204, 242, 0.12));
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: floatUp linear infinite;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.95);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.55;
+            }
+            100% {
+                transform: translateY(-115vh) scale(1.1);
+                opacity: 0;
+            }
+        }
+        /* Thẻ chính màu trắng - đen - xanh */
+        
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 470px;
+            background: var(--white);
+            color: var(--ink-dark);
+            border-radius: 28px;
+            padding: 36px 28px 32px;
+            box-shadow: var(--shadow-card);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--ink-dark);
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 7px 14px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+        
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--water-cyan);
+            box-shadow: 0 0 10px var(--water-cyan);
+        }
+        
+        .wave-avatar {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 20px;
+            border-radius: 28px;
+            background: linear-gradient(145deg, var(--water-cyan) 0%, var(--water-blue) 55%, var(--ink-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 46px;
+            box-shadow: 0 14px 28px rgba(13, 34, 58, 0.22);
+            animation: gentleBob 2.8s ease-in-out infinite;
+        }
+        
+        @keyframes gentleBob {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(-2deg);
+            }
+            50% {
+                transform: translateY(-7px) rotate(2deg);
+            }
+        }
+        
+        h1 {
+            font-size: clamp(24px, 5vw, 30px);
+            font-weight: 800;
+            line-height: 1.25;
+            color: var(--ink-dark);
+            margin-bottom: 12px;
+        }
+        
+        .highlight-name {
+            color: var(--water-blue);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .subtitle {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--ink-muted);
+            margin-bottom: 26px;
+        }
+        
+        .note-box {
+            background: #f3f9ff;
+            border: 1px solid #cce6ff;
+            border-left: 4px solid var(--water-blue);
+            border-radius: 16px;
+            padding: 14px 16px;
+            font-size: 14px;
+            line-height: 1.55;
+            color: var(--ink-dark);
+            text-align: left;
+            margin-bottom: 28px;
+        }
+        
+        .note-box strong {
+            color: var(--water-deep);
+        }
+        
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            min-height: 64px;
+            position: relative;
+        }
+        
+        button {
+            font-family: inherit;
+            font-weight: 700;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        
+        #yesBtn {
+            background: linear-gradient(135deg, var(--water-blue), var(--water-deep));
+            color: var(--white);
+            padding: 15px 28px;
+            font-size: 16px;
+            box-shadow: 0 12px 24px rgba(29, 140, 248, 0.35);
+            z-index: 2;
+        }
+        
+        #yesBtn:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 16px 28px rgba(29, 140, 248, 0.45);
+        }
+        
+        #noBtn {
+            background: var(--ink-dark);
+            color: var(--white);
+            padding: 15px 24px;
+            font-size: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            z-index: 3;
+        }
+        
+        #noBtn:hover {
+            background: #162840;
+        }
+        
+        .tease-text {
+            margin-top: 16px;
+            min-height: 22px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--water-deep);
+        }
+        /* Màn hình sau khi Quyên đồng ý */
+        
+        .accepted-view {
+            display: none;
+            animation: popIn 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+        }
+        
+        .accepted-view.active {
+            display: block;
+        }
+        
+        .question-view.hidden {
+            display: none;
+        }
+        
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .accepted-tag {
+            display: inline-block;
+            background: #e6f4ff;
+            color: var(--water-deep);
+            border: 1px solid #b5dcff;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+        
+        .date-plan {
+            background: var(--ink-dark);
+            color: var(--white);
+            border-radius: 20px;
+            padding: 18px;
+            text-align: left;
+            margin: 20px 0 24px;
+        }
+        
+        .date-plan h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--water-cyan);
+            margin-bottom: 10px;
+        }
+        
+        .date-plan ul {
+            list-style: none;
+            display: grid;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--soft-white);
+        }
+        
+        .reset-btn {
+            background: transparent;
+            color: var(--ink-dark);
+            border: 1.5px solid var(--ink-dark) !important;
+            padding: 11px 20px;
+            font-size: 14px;
+        }
+        
+        .reset-btn:hover {
+            background: var(--ink-dark);
+            color: var(--white);
+        }
+        /* Hiệu ứng tim / giọt nước rơi khi đồng ý */
+        
+        .confetti-piece {
+            position: fixed;
+            top: -24px;
+            pointer-events: none;
+            z-index: 20;
+            font-size: 20px;
+            animation: fallDown linear forwards;
+        }
+        
+        @keyframes fallDown {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bubbles" id="bubbles"></div>
+
+    <main class="card">
+        <div class="badge">
+            <span class="badge-dot"></span>
+            <span>Dành riêng cho Quyên</span>
+        </div>
+
+        <div class="question-view" id="questionView">
+            <div class="wave-avatar" aria-hidden="true">🌊</div>
+            <h1>Quyên ơi, làm người yêu mình nhé?</h1>
+            <p class="subtitle">
+                Mình thích cảm giác bình yên và rộn ràng mỗi khi nói chuyện với Quyên — giống như mặt biển xanh dưới nắng sớm vậy.
+            </p>
+
+            <div class="note-box">
+                <strong>Cam kết hệ Thủy:</strong> Luôn lắng nghe Quyên, nhường Quyên chọn quán nước, và mang tới thật nhiều niềm vui nhỏ mỗi ngày.
+            </div>
+
+            <div class="actions" id="actionsArea">
+                <button id="yesBtn" type="button">Đồng ý liền 💙</button>
+                <button id="noBtn" type="button">Để suy nghĩ...</button>
+            </div>
+
+            <p class="tease-text" id="teaseText"></p>
+        </div>
+
+        <div class="accepted-view" id="acceptedView">
+            <div class="wave-avatar" aria-hidden="true">💙</div>
+            <div class="accepted-tag">Chốt kèo thành công!</div>
+            <h1>Yay! Cảm ơn <span class="highlight-name">Quyên</span> nha!</h1>
+            <p class="subtitle">
+                Từ hôm nay có thêm một người luôn ưu tiên Quyên trong mọi kế hoạch rồi nè.
+            </p>
+
+            <div class="date-plan">
+                <h3>Gợi ý buổi hẹn đầu tiên</h3>
+                <ul>
+                    <li>• Một ly đồ uống mát lạnh hợp gu Quyên</li>
+                    <li>• Dạo mát ngắm gió và chụp vài tấm ảnh kỷ niệm</li>
+                    <li>• Trò chuyện thật thoải mái không vội vàng</li>
+                </ul>
+            </div>
+
+            <button class="reset-btn" id="resetBtn" type="button">Xem lại từ đầu</button>
+        </div>
+    </main>
+
+    <script>
+        const bubblesContainer = document.getElementById('bubbles');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const teaseText = document.getElementById('teaseText');
+        const questionView = document.getElementById('questionView');
+        const acceptedView = document.getElementById('acceptedView');
+        const resetBtn = document.getElementById('resetBtn');
+
+        const teases = [
+            'Ủa, nút này hơi trơn trượt xíu nè Quyên ơi 😄',
+            'Hệ Thủy mà, lướt nhanh lắm, bấm nút xanh đi nha!',
+            'Đừng ngại mà, nút "Đồng ý liền" đang to dần lên kìa 💙',
+            'Thử lại lần nữa đi, mình kiên nhẫn chờ Quyên mà.',
+            'Chốt luôn đi Quyên, bao trà sữa / cà phê ngay hôm nay!'
+        ];
+
+        let noClickCount = 0;
+        let yesScale = 1;
+
+        // Tạo bong bóng nền
+        for (let i = 0; i < 16; i++) {
+            const bubble = document.createElement('span');
+            bubble.className = 'bubble';
+            const size = Math.floor(Math.random() * 42) + 14;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            bubble.style.left = `${Math.random() * 100}%`;
+            bubble.style.animationDuration = `${Math.random() * 9 + 8}s`;
+            bubble.style.animationDelay = `${Math.random() * 6}s`;
+            bubblesContainer.appendChild(bubble);
+        }
+
+        function moveNoButton() {
+            const margin = 16;
+            const btnRect = noBtn.getBoundingClientRect();
+            const maxX = Math.max(margin, window.innerWidth - btnRect.width - margin);
+            const maxY = Math.max(margin, window.innerHeight - btnRect.height - margin);
+
+            const randomX = Math.floor(Math.random() * (maxX - margin)) + margin;
+            const randomY = Math.floor(Math.random() * (maxY - margin)) + margin;
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+
+            teaseText.textContent = teases[noClickCount % teases.length];
+            noClickCount++;
+
+            yesScale = Math.min(1.42, yesScale + 0.07);
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        function spawnCelebration() {
+            const icons = ['💙', '🌊', '✨', '🩵', '🤍'];
+            for (let i = 0; i < 28; i++) {
+                const piece = document.createElement('span');
+                piece.className = 'confetti-piece';
+                piece.textContent = icons[i % icons.length];
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.animationDuration = `${Math.random() * 2 + 2.2}s`;
+                piece.style.animationDelay = `${Math.random() * 0.6}s`;
+                document.body.appendChild(piece);
+
+                setTimeout(() => piece.remove(), 3500);
+            }
+        }
+
+        yesBtn.addEventListener('click', () => {
+            questionView.classList.add('hidden');
+            acceptedView.classList.add('active');
+            noBtn.style.display = 'none';
+            teaseText.textContent = '';
+            spawnCelebration();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            noClickCount = 0;
+            yesScale = 1;
+            yesBtn.style.transform = 'scale(1)';
+            noBtn.style.position = 'static';
+            noBtn.style.display = 'inline-block';
+            teaseText.textContent = '';
+            acceptedView.classList.remove('active');
+            questionView.classList.remove('hidden');
+        });
+    </script>
+</body>
+
+</html>
